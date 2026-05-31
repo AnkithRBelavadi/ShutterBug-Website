@@ -1,0 +1,593 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+
+    font-family: 'Poppins';
+    text-decoration: none;
+    scroll-behavior: smooth;
+    list-style: none;
+}
+
+body {
+    background-color: #F9F8F6;
+    color: #1C1A1A;
+    overflow-x: hidden;
+}
+
+:root {
+    --off-white: #F9F8F6;
+    --charcoal: #1C1A1A;
+    --gold: #D4AF37;
+}
+
+header {
+    position: fixed;
+    top: 1.5rem; /* Pushed down slightly */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    
+    color: black;
+    padding: 0.8rem 2rem;
+    border-radius: 5rem;
+    z-index: 10000;
+    /* overflow: hidden; */
+    background: rgba(128, 128, 128,0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    
+    /* Subtle Border: Defines the shape against the black background */
+    border: 1px solid var(--gold);
+}
+
+
+.logo{
+    color: var(--gold);
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-wrap: nowrap;
+    transition: 0.3s ease-in-out;
+}
+.logo:hover{
+    transform: scale(1.1);
+}
+
+.nav-links{
+    display: flex;
+    gap: 2rem;
+    text-wrap: nowrap;
+    text-shadow:0px 0px 30px white;
+}
+li a{
+    position: relative;
+    color: black;
+    font-weight: 300;
+}
+
+li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 50%;
+    background-color: black; /* Matches your text color */
+    transition: all 0.3s ease-in-out;
+    transform: translateX(-50%);
+}
+
+li a:hover::after {
+    width: 100%;
+}
+#menu-icon{
+    display: none;
+}
+
+
+
+
+
+
+
+
+
+/* The wrapper needs extra height. 300vh means it will "pin" for 2 full scroll-heights */
+.hero-scroll-wrapper {
+    height: 300vh; 
+    background-color: var(--charcoal);
+    position: relative;
+}
+
+/* This creates the sticky/pinned viewport window */
+.hero-sticky-container {
+    position: sticky;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    will-change: clip-path; 
+}
+
+.hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.4);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(28, 26, 26, 0.35); 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--off-white);
+    text-align: center;
+    font-family: 'Playfair Display', serif, system-ui;
+
+}
+
+.hero-overlay h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.hero-overlay p {
+    font-size: 1.2rem;
+    margin-top: 20px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+}
+
+/* Layer stacking order */
+.slide-1 { z-index: 3; }
+.slide-2 { z-index: 2; }
+.slide-3 { z-index: 1; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 1. Change this target to the main wrapper section so it covers everything */
+.works_section {
+    position: relative; 
+    z-index: 1; 
+    overflow: hidden;
+    min-height: 100vh;
+    padding-top: 60px ;
+}
+
+.works_header{
+    text-align: center;
+    margin-top: 50px;
+    overflow: hidden;
+}
+.letter {
+    display: inline-block;
+    transform: translateY(100%); /* Start hidden below */
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* This class is added when the section is in view */
+.letter.active {
+    transform: translateY(0);
+}
+
+
+.works {
+    /* Removed min-height: 100vh from here */
+    display: flex;
+    flex-wrap: wrap;         
+    justify-content: center; 
+    gap: 30px;              
+    padding: 50px;      
+    /* Optional: removed background color so blur shows through perfectly */
+}
+
+.work_container {
+    /* Keeping text/content stacked correctly */
+    position: relative;
+    z-index: 2;
+}
+
+.work_image {
+
+    width: 200px;
+    height: auto;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(28, 26, 26, 0.05);
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    
+}
+
+.work_image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+    transform: scale(1.1);
+    transition: transform 0.5s ease;
+}
+
+.work_image:hover img {
+    transform: scale(1);
+}
+
+
+/* this class will be added vis javascript */
+.work_image.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.service_headder{
+    text-align: center;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+.service_section {
+    background-color: var(--off-white); /* Keeps continuity with your site */
+    padding-top: 75px ;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.service-wrapper {
+    position: sticky;
+    top: 5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 60vh;             
+    gap: 60px;                 
+       padding: 0 20px;
+    margin-left: 100px;
+    margin-right: 100px;
+
+    background-color: var(--off-white);
+    border-radius: 30px;
+   }
+
+.service {
+    display: flex;
+   align-items: center;   
+     gap: 25px;
+         width: 45%;   
+}
+
+
+.service img {
+    width: 250px;
+    height: 400px;              /* FIXED: Replaced auto height so it scales intentionally */
+    object-fit: cover;
+    border-radius: 20px;
+    flex-shrink: 0;             /* Prevents flexbox from squeezing your image width */
+}
+
+.about_service {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.service h3 {
+    text-align: center;           /* FIXED: Shifted text alignment to look natural next to an image */
+    margin: 0 0 10px 0;
+    font-size: 1.5rem;
+    font-family: system-ui, sans-serif;
+}
+
+.service p {
+    text-align: center;
+    margin: 0;
+    color: var(--charcoal);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+
+
+
+
+
+
+
+
+
+.customer_window{
+    width: 1200px;
+    overflow: hidden;
+    margin: 0 auto;
+}
+.customer_window2{
+    width: 1200px;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+/* The long track holding all the cards */
+.customer_wrapper {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    padding-left: 20px;
+    animation: slide 7s linear infinite;
+}
+
+
+.customer {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    flex-shrink: 0; /* Prevents layout compression */
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border: 1px solid var(--charcoal);
+    border-radius: 20px;
+    box-sizing: border-box; /* Keeps padding inside the 400px limit */
+}
+
+.customer img {
+    height: 100px;
+    width: 100px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+@keyframes slide {
+    to{
+        transform: translateX(-50%)
+    };
+    
+
+
+}
+
+
+
+.customer_wrapper2 {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    padding-left: 20px;
+    transform: translateX(-50%);
+    /* 16s total = 4 cards × 4 seconds per card (3.5s sitting still + 0.5s sliding) */
+    animation: slide2 7s linear infinite;
+}
+
+
+.customer2 {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: var(--card-width);
+    flex-shrink: 0; /* Prevents layout compression */
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border: 1px solid var(--charcoal);
+    border-radius: 20px;
+    box-sizing: border-box; /* Keeps padding inside the 400px limit */
+}
+.customer2 img {
+    height: 100px;
+    width: 100px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+#customers_section{
+    padding-bottom: 50px;
+    padding-top: 100px;
+    
+}
+
+
+@keyframes slide2 {
+    to{
+        transform: translateX(0%)
+    };
+    
+}
+#customers_section{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#customers_section h1{
+    align-self: center;
+}
+.customer_header{
+    overflow: hidden
+}
+
+
+
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap');
+
+.contact-section {
+    min-height: 100vh;
+    /* background: radial-gradient(circle, #1a1a1a 0%, #000 100%); */
+    color: #c5a059; /* Muted Gold */
+    font-family: 'Cinzel', serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    position: relative;
+    top: -150px;
+}
+
+.house-title {
+    font-size: 3.5rem;
+    letter-spacing: 10px;
+    text-transform: uppercase;
+    margin: 1rem 0;
+    text-align: center;
+}
+
+.motto {
+    display: flex;
+    font-weight: bold;
+    font-style: italic;
+    letter-spacing: 3px;
+    opacity: 0.7;
+    margin-bottom: 3rem;
+    justify-content: center;
+}
+
+/* The Form Styling */
+.raven-form {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    border: 0.5px solid #000;
+    border-radius: 3rem;
+    padding: 2rem 2rem;
+    padding-left: 7rem;
+    padding-right: 7rem;
+    font-weight: bold;
+/* font-style: italic; */
+transform: translateY(50px) translateX(50px) scale(0.95);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    
+    transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.raven-form.active-pop {
+    opacity: 1;
+    transform: translateY(0) translateX(0) scale(1);
+    
+    /* Deep 3D Shadow + Amber Underglow */
+    /* box-shadow: 10px 12px 0 rgba(0, 0, 0, .5); */
+    box-shadow: 
+        50px 50px 15px rgba(197, 160, 89, .5);
+        /* 0 0 30px rgba(197, 160, 89, 0.15); */
+    border: 1px solid rgba(197, 160, 89, 0.4);
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.input-group label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+}
+
+.input-group input, 
+.input-group textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+    color: black;
+    padding: 0.5rem 0;
+    font-family: 'Poppins', sans-serif; /* Cleaner for reading typing */
+    outline: none;
+    transition: 0.3s;
+    text-align: center;
+    font-style: italic;
+}
+
+.input-group input:focus, 
+.input-group textarea:focus {
+    border-bottom: 1px solid #c5a059;
+    box-shadow: 0 5px 15px rgba(197, 160, 89, 0.1);
+}
+
+/* The "Send Raven" Button */
+.send-raven {
+    background: transparent;
+    border: 1px solid #c5a059;
+    color: #c5a059;
+    padding: 1rem;
+    font-family: 'Cinzel', serif;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    transition: 0.5s;
+}
+
+.send-raven:hover {
+    background: #c5a059;
+    color: #000;
+}
+
+.small-council {
+    margin-top: 4rem;
+    display: flex;
+    gap: 2rem;
+}
+
+.small-council a {
+    color: #c5a059;
+    font-size: 1.5rem;
+    transition: 0.3s;
+}
+
+.small-council a:hover {
+    transform: translateY(-5px);
+    text-shadow: 0 0 10px #c5a059;
+}
