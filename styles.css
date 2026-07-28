@@ -476,7 +476,7 @@ li a:hover::after {
 }
 
 #customers_section{
-    padding-bottom: 50px;
+    padding-bottom: 0px;
     padding-top: 100px;
     
 }
